@@ -1,0 +1,243 @@
+.material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* 5 Complete Interface Themes */
+    :root, [data-theme="cyber-neon"] {
+      --eb-bg: #070913;
+      --eb-bg-radial: radial-gradient(circle at 50% 34%, rgba(0, 212, 255, 0.16) 0%, rgba(59, 130, 246, 0.08) 32%, transparent 65%);
+      --eb-sidebar: #0B0E1D;
+      --eb-surface: rgba(15, 20, 38, 0.88);
+      --eb-surface-alt: rgba(23, 30, 56, 0.92);
+      --eb-border: rgba(56, 189, 248, 0.22);
+      --eb-text: #F0F7FF;
+      --eb-muted: #94A3B8;
+      --eb-accent: #38BDF8;
+      --eb-accent-2: #818CF8;
+      --eb-on-accent: #04131F;
+      --eb-radius: 18px;
+      --eb-radius-sm: 12px;
+      --eb-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --eb-font-head: 'Space Grotesk', sans-serif;
+      --eb-font-body: 'Ubuntu', sans-serif;
+    }
+
+    [data-theme="aurora-glass"] {
+      --eb-bg: #071620;
+      --eb-bg-radial: radial-gradient(circle at 50% 34%, rgba(45, 212, 191, 0.18) 0%, rgba(14, 165, 233, 0.09) 35%, transparent 68%);
+      --eb-sidebar: rgba(9, 27, 38, 0.85);
+      --eb-surface: rgba(14, 38, 52, 0.72);
+      --eb-surface-alt: rgba(20, 52, 70, 0.78);
+      --eb-border: rgba(125, 211, 252, 0.24);
+      --eb-text: #E6F6FF;
+      --eb-muted: #93C5D6;
+      --eb-accent: #2DD4BF;
+      --eb-accent-2: #38BDF8;
+      --eb-on-accent: #042429;
+      --eb-radius: 20px;
+      --eb-radius-sm: 14px;
+      --eb-shadow: 0 18px 44px rgba(2, 14, 22, 0.5);
+      --eb-font-head: 'Space Grotesk', sans-serif;
+      --eb-font-body: 'Ubuntu', sans-serif;
+    }
+
+    [data-theme="soft-studio"] {
+      --eb-bg: #FBF8F3;
+      --eb-bg-radial: radial-gradient(circle at 50% 34%, rgba(251, 146, 60, 0.12) 0%, rgba(96, 165, 250, 0.08) 38%, transparent 68%);
+      --eb-sidebar: #F4EFE6;
+      --eb-surface: #FFFFFF;
+      --eb-surface-alt: #F4EFE6;
+      --eb-border: #E5DDD0;
+      --eb-text: #1E293B;
+      --eb-muted: #526071;
+      --eb-accent: #E05A47;
+      --eb-accent-2: #3B82F6;
+      --eb-on-accent: #FFFFFF;
+      --eb-radius: 22px;
+      --eb-radius-sm: 14px;
+      --eb-shadow: 0 12px 32px rgba(100, 80, 60, 0.08);
+      --eb-font-head: 'Space Grotesk', sans-serif;
+      --eb-font-body: 'Ubuntu', sans-serif;
+    }
+
+    [data-theme="retro-pixel"] {
+      --eb-bg: #121120;
+      --eb-bg-radial: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.14) 0%, transparent 60%);
+      --eb-sidebar: #1A182E;
+      --eb-surface: #1F1C36;
+      --eb-surface-alt: #2A2647;
+      --eb-border: #FACC15;
+      --eb-text: #FEF9C3;
+      --eb-muted: #C4B5FD;
+      --eb-accent: #FACC15;
+      --eb-accent-2: #4ADE80;
+      --eb-on-accent: #121120;
+      --eb-radius: 4px;
+      --eb-radius-sm: 2px;
+      --eb-shadow: 4px 4px 0px #080710;
+      --eb-font-head: 'Press Start 2P', monospace;
+      --eb-font-body: 'Space Mono', monospace;
+    }
+
+    [data-theme="midnight-terminal"] {
+      --eb-bg: #090C0B;
+      --eb-bg-radial: radial-gradient(circle at 50% 35%, rgba(34, 197, 94, 0.12) 0%, transparent 60%);
+      --eb-sidebar: #0D1210;
+      --eb-surface: #111715;
+      --eb-surface-alt: #17201D;
+      --eb-border: #233830;
+      --eb-text: #D1FAE5;
+      --eb-muted: #6EE7B7;
+      --eb-accent: #22C55E;
+      --eb-accent-2: #06B6D4;
+      --eb-on-accent: #041D0E;
+      --eb-radius: 8px;
+      --eb-radius-sm: 6px;
+      --eb-shadow: none;
+      --eb-font-head: 'Space Mono', monospace;
+      --eb-font-body: 'Space Mono', monospace;
+    }
+
+    [data-color-mode="light"]:not([data-theme="soft-studio"]) {
+      --eb-bg: #F1F5F9;
+      --eb-sidebar: #FFFFFF;
+      --eb-surface: #FFFFFF;
+      --eb-surface-alt: #E2E8F0;
+      --eb-border: #CBD5E1;
+      --eb-text: #0F172A;
+      --eb-muted: #475569;
+      --eb-accent: #0284C7;
+      --eb-on-accent: #FFFFFF;
+      --eb-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .eb-shell {
+      background-color: var(--eb-bg);
+      background-image: var(--eb-bg-radial);
+      color: var(--eb-text);
+      font-family: var(--eb-font-body);
+    }
+
+    .eb-sidebar {
+      background: var(--eb-sidebar);
+      border-color: var(--eb-border);
+    }
+
+    .eb-card {
+      background: var(--eb-surface);
+      border: 1px solid var(--eb-border);
+      border-radius: var(--eb-radius);
+      box-shadow: var(--eb-shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .eb-pill {
+      background: var(--eb-surface-alt);
+      border: 1px solid var(--eb-border);
+      border-radius: var(--eb-radius-sm);
+    }
+
+    .eb-head {
+      font-family: var(--eb-font-head);
+    }
+
+    .eb-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      box-shadow: 0 12px 32px rgba(2, 8, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .eb-glass:hover {
+      transform: translateY(-3px);
+      border-color: var(--eb-accent);
+      box-shadow: 0 16px 36px rgba(14, 165, 233, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* 3D-style Floating Companion Animations */
+    @keyframes eb-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes eb-happy-bob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      40% { transform: translateY(-12px) scale(1.02); }
+      70% { transform: translateY(-4px) scale(0.99); }
+    }
+    @keyframes eb-think-tilt {
+      0%, 100% { transform: translateY(-4px) rotate(0deg); }
+      30% { transform: translateY(-8px) rotate(-3deg); }
+      70% { transform: translateY(-8px) rotate(3deg); }
+    }
+    @keyframes eb-aura-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 0.85; }
+    }
+    @keyframes eb-ring-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes eb-msg-in {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes eb-wave {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+
+    .bot-float { animation: eb-float 4s ease-in-out infinite; }
+    .bot-happy { animation: eb-happy-bob 2s ease-in-out infinite; }
+    .bot-think { animation: eb-think-tilt 2.4s ease-in-out infinite; }
+    .bot-aura { animation: eb-aura-pulse 3.6s ease-in-out infinite; }
+    .bot-halo-spin { animation: eb-ring-spin 24s linear infinite; }
+    .msg-enter { animation: eb-msg-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .wave-bar { transform-origin: center bottom; transition: transform 80ms ease-out; }
+    .wave-on .wave-bar:nth-child(1) { animation: eb-wave 0.5s ease-in-out infinite 0.05s; }
+    .wave-on .wave-bar:nth-child(2) { animation: eb-wave 0.42s ease-in-out infinite 0.14s; }
+    .wave-on .wave-bar:nth-child(3) { animation: eb-wave 0.56s ease-in-out infinite 0.22s; }
+    .wave-on .wave-bar:nth-child(4) { animation: eb-wave 0.38s ease-in-out infinite 0.08s; }
+    .wave-on .wave-bar:nth-child(5) { animation: eb-wave 0.48s ease-in-out infinite 0.18s; }
+    .wave-on .wave-bar:nth-child(6) { animation: eb-wave 0.44s ease-in-out infinite 0.28s; }
+
+    .eb-scroll::-webkit-scrollbar { width: 5px; }
+    .eb-scroll::-webkit-scrollbar-track { background: transparent; }
+    .eb-scroll::-webkit-scrollbar-thumb { background: var(--eb-border); border-radius: 9999px; }
+
+
+/* TIYO USB serial monitor */
+.serial-console-log {
+  height: 220px;
+  min-height: 150px;
+  background: #050914;
+  color: #c6f6d5;
+  border: 1px solid rgba(56, 189, 248, .24);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.serial-line { padding: 1px 0; }
+.serial-rx { color: #a7f3d0; }
+.serial-tx { color: #7dd3fc; }
+.serial-system { color: #c4b5fd; }
+.serial-error { color: #fca5a5; }
+#serialMonitorPanel button:disabled { opacity: .45; cursor: not-allowed; }
+
+
+/* TIYO live API status */
+.api-pending { color: #f59e0b; }
+.api-online { color: #22c55e; border-color: rgba(34,197,94,.35); }
+.api-offline { color: #ef4444; border-color: rgba(239,68,68,.35); }

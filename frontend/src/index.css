@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { width: 100%; min-height: 100%; height: 100%; margin: 0; }
+body { background: var(--eb-bg, #070913); color: var(--eb-text, #f0f7ff); font-family: var(--eb-font-body, Ubuntu, sans-serif); }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+input, textarea, select { color: var(--eb-text); }
+input::placeholder, textarea::placeholder { color: var(--eb-muted); opacity: .8; }
+*:focus-visible { outline: 2px solid var(--eb-accent); outline-offset: 2px; }
+* { scrollbar-width: thin; scrollbar-color: var(--eb-border) transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--eb-border); border-radius: 8px; }
+.material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 1em; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; }
+.tiyo-reference-root { min-height: 100%; height: 100%; }
+.tiyo-reference-root > .min-h-\[1024px\] { min-height: 100vh; }
+.eb-action { border-radius: 999px; padding: 9px 14px; color: var(--eb-on-accent); background: var(--eb-accent); font-weight: 700; transition: transform .18s ease, filter .18s ease; }
+.eb-action:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.is-selected { border-color: var(--eb-accent) !important; box-shadow: inset 0 0 0 1px var(--eb-accent); background: color-mix(in srgb, var(--eb-accent) 14%, var(--eb-surface-alt)) !important; }
+#studioDrawer { max-height: 100vh; }
+#drawerBody { overflow-y: auto; min-height: 0; padding-bottom: 16px; }
+#drawerBody input[type="range"] { width: 100%; accent-color: var(--eb-accent); }
+#drawerBody input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--eb-accent); }
+#drawerBody input:not([type="checkbox"]), #drawerBody textarea, #drawerBody select { background: var(--eb-surface-alt); border: 1px solid var(--eb-border); border-radius: 10px; }
+#drawerBody pre { background: var(--eb-surface-alt); border: 1px solid var(--eb-border); padding: 12px; border-radius: 10px; overflow-x: auto; }
+#chatThread { min-height: 0; }
+@media (max-width: 1023px) {
+  .tiyo-reference-root > .min-h-\[1024px\] { min-height: 100vh; }
+  #sidebar { position: relative; }
+  #sideNav { max-height: 62vh; overflow-y: auto; }
+  #studioDrawer { width: min(100%, 430px); }
+}
+
+
+/* Live camera panel */
+.camera-stage { width: 100%; aspect-ratio: 16 / 9; min-height: 230px; max-height: 440px; background: #02050a; }
+.camera-stage video, .camera-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.camera-stage canvas { pointer-events: none; }
+.camera-stage.camera-mirrored video, .camera-stage.camera-mirrored canvas { transform: scaleX(-1); }
+.camera-placeholder { z-index: 2; color: #dbeafe; background: radial-gradient(circle at center, rgba(56,189,248,.12), transparent 65%); }
+.camera-status { border-radius: 999px; padding: 4px 9px; font-size: 10px; font-weight: 800; letter-spacing: .08em; background: rgba(245,158,11,.13); color: #fbbf24; border: 1px solid rgba(245,158,11,.35); }
+.camera-status-online { background: rgba(34,197,94,.13); color: #4ade80; border-color: rgba(34,197,94,.35); }
+.camera-status-offline { background: rgba(245,158,11,.13); color: #fbbf24; border-color: rgba(245,158,11,.35); }
+.dashboard-quick-actions button { white-space: nowrap; }
+@media (max-width: 640px) { .camera-stage { min-height: 190px; } .dashboard-quick-actions { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; } }
+
+/* Polished interactive controls and the live weather strip. */
+button, a, .eb-card, .eb-pill { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled) { transition: transform .16s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease, opacity .18s ease; }
+button:not(:disabled):hover { border-color: var(--eb-accent); }
+button:not(:disabled):active { transform: translateY(1px) scale(.985); }
+button:disabled { filter: saturate(.45); }
+.eb-action { box-shadow: 0 7px 18px color-mix(in srgb, var(--eb-accent) 22%, transparent); }
+.eb-action:hover { box-shadow: 0 10px 24px color-mix(in srgb, var(--eb-accent) 30%, transparent); }
+.eb-glass { color: var(--eb-text); }
+.eb-glass:hover, .eb-pill:hover { box-shadow: 0 9px 24px color-mix(in srgb, var(--eb-accent) 15%, transparent); }
+.eb-glass:focus-visible, .eb-pill:focus-visible, .eb-action:focus-visible { outline: 2px solid var(--eb-accent); outline-offset: 3px; }
+.state-toggle.is-on { border-color: color-mix(in srgb, #16a34a 52%, var(--eb-border)); background: color-mix(in srgb, #16a34a 12%, var(--eb-surface)); }
+.state-toggle.is-off { border-color: color-mix(in srgb, #ef4444 45%, var(--eb-border)); background: color-mix(in srgb, #ef4444 10%, var(--eb-surface)); }
+.is-loading { opacity: .65; cursor: progress !important; }
+
+.weather-strip { border-radius: calc(var(--eb-radius) + 2px); background: linear-gradient(115deg, color-mix(in srgb, var(--eb-accent) 10%, var(--eb-surface)), var(--eb-surface) 62%, color-mix(in srgb, var(--eb-accent-2) 9%, var(--eb-surface))); }
+.weather-icon-wrap { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: var(--eb-accent); background: color-mix(in srgb, var(--eb-accent) 13%, var(--eb-surface-alt)); border: 1px solid var(--eb-border); }
+.weather-value { font-family: var(--eb-font-head); font-size: clamp(20px, 2.2vw, 27px); line-height: 1.1; font-weight: 700; letter-spacing: -.04em; color: var(--eb-text); }
+.weather-city-input { min-width: 130px; max-width: 180px; width: 100%; padding: 9px 12px; color: var(--eb-text); background: var(--eb-surface-alt); border: 1px solid var(--eb-border); border-radius: 999px; outline: none; }
+.weather-city-input:focus { border-color: var(--eb-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--eb-accent) 15%, transparent); }
+#dashboardWeatherWidget { width: 100%; }
+#chatThread { scroll-behavior: smooth; }
+#composerForm { box-shadow: 0 18px 42px color-mix(in srgb, var(--eb-accent) 12%, transparent); }
+#cameraPanel { scroll-margin-top: 16px; }
+.camera-stage { border: 1px solid color-mix(in srgb, var(--eb-accent) 30%, #152033); box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 16px 34px rgba(0,0,0,.14); }
+.camera-status-online { animation: statusPulse 2s ease-in-out infinite; }
+@keyframes statusPulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 0%, transparent); } 50% { box-shadow: 0 0 0 4px color-mix(in srgb, #22c55e 13%, transparent); } }
+#studioDrawer { border-left: 1px solid var(--eb-border); box-shadow: -22px 0 60px rgba(0,0,0,.18); }
+#drawerBody .eb-pill { transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
+#drawerBody .eb-pill:hover { border-color: color-mix(in srgb, var(--eb-accent) 45%, var(--eb-border)); }
+@media (max-width: 640px) {
+  .weather-strip { align-items: flex-start; }
+  .weather-city-input { min-width: 0; max-width: none; flex: 1; }
+  #speakerToggleBtn { padding-inline: 9px; }
+  #openControlDrawerBtn { padding-inline: 9px; }
+}
+
+
+/* TIYO Bot production controls */
+.mic-control { border: 1px solid var(--eb-border); color: var(--eb-text); min-width: 112px; box-shadow: 0 8px 18px color-mix(in srgb, var(--eb-accent) 12%, transparent); }
+.mic-control:hover { border-color: var(--eb-accent); transform: translateY(-1px); }
+.mic-control.mic-recording { color: #fff; background: #dc3545 !important; border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.13); animation: tiyoMicPulse 1.35s ease-in-out infinite; }
+.mic-control.mic-recording #micIcon { color: #fff !important; }
+@keyframes tiyoMicPulse { 0%,100% { box-shadow: 0 0 0 3px rgba(239,68,68,.12); } 50% { box-shadow: 0 0 0 7px rgba(239,68,68,.22); } }
+#useLocationBtn, #weatherRefreshBtn { white-space: nowrap; }
+#weatherLocationStatus { line-height: 1.4; }
+#speakerToggleBtn { min-width: 112px; justify-content: center; }
+#composerInput { min-width: 0; }
+#studioDrawer { z-index: 60; }
+.dashboard-quick-actions button, .toolbar-btn { min-height: 38px; }
+#chatThread { width: 100%; }
+#cameraPanel:not(.hidden) { animation: eb-msg-in 240ms ease both; }
+@media (max-width: 520px) {
+  #micStatusLabel { display: none; }
+  .mic-control { min-width: 42px; width: 42px; padding: 0; }
+  #dashboardWeatherWidget form { flex-wrap: wrap; }
+}
+
+/* Physical OLED state: green means the ESP32 acknowledged the exact dashboard revision. */
+#openControlDrawerBtn.oled-state-applied { border-color: rgba(34,197,94,.55); background: color-mix(in srgb, #22c55e 10%, var(--eb-surface)); }
+#openControlDrawerBtn.oled-state-pending { border-color: rgba(245,158,11,.65); border-style: dashed; }
+#openControlDrawerBtn.oled-state-offline { border-color: rgba(239,68,68,.65); background: color-mix(in srgb, #ef4444 8%, var(--eb-surface)); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }

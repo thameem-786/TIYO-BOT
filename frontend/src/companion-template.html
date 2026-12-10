@@ -1,0 +1,313 @@
+<div class="eb-shell min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- COMPACT LEFT NAVIGATION SIDEBAR -->
+    <aside id="sidebar" class="w-full lg:w-56 shrink-0 eb-sidebar border-b lg:border-b-0 lg:border-r flex flex-col justify-between z-30">
+      <div>
+        <!-- Logo + Collapse -->
+        <div class="flex items-center justify-between gap-2 px-4 py-3.5 border-b" style="border-color: var(--eb-border);">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: var(--eb-accent); color: var(--eb-on-accent);">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+            </div>
+            <span class="side-text eb-head text-title-md font-bold truncate">TIYO Bot</span>
+          </div>
+          <button id="collapseBtn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-sm hover:opacity-80" style="background: var(--eb-surface-alt);">
+            <span id="collapseIcon" class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="mobileNavBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm" style="background: var(--eb-surface-alt);">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- 11 Navigation Items -->
+        <nav id="sideNav" class="hidden lg:flex flex-col gap-0.5 p-2" aria-label="Primary Navigation">
+          <button type="button" data-view="chat" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium" style="background: var(--eb-accent); color: var(--eb-on-accent);">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">chat_bubble_outline</span>
+            <span class="side-text truncate">Chat</span>
+          </button>
+          <button type="button" data-view="dashboard" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">grid_view</span>
+            <span class="side-text truncate">Dashboard</span>
+          </button>
+          <button type="button" data-view="camera" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">videocam</span>
+            <span class="side-text truncate">Live Camera</span>
+          </button>
+          <button type="button" data-view="face-studio" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">face_retouching_natural</span>
+            <span class="side-text truncate">Face Studio</span>
+          </button>
+          <button type="button" data-view="emotion" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">mood</span>
+            <span class="side-text truncate">Emotion Control</span>
+          </button>
+          <button type="button" data-view="voice" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">graphic_eq</span>
+            <span class="side-text truncate">Voice Assistant</span>
+          </button>
+          <button type="button" data-view="serial-monitor" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">terminal</span>
+            <span class="side-text truncate">Serial Monitor</span>
+          </button>
+          <button type="button" data-view="robot-control" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">developer_board</span>
+            <span class="side-text truncate">Robot Control</span>
+          </button>
+          <button type="button" data-view="memory" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">psychology</span>
+            <span class="side-text truncate">Conversation Memory</span>
+          </button>
+          <button type="button" data-view="reminders" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">notifications_none</span>
+            <span class="side-text truncate">Reminders</span>
+          </button>
+          <button type="button" data-view="weather" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">wb_sunny</span>
+            <span class="side-text truncate">Weather</span>
+          </button>
+          <button type="button" data-view="settings" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">settings</span>
+            <span class="side-text truncate">Settings</span>
+          </button>
+          <button type="button" data-view="manual" class="nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm text-left text-label-lg font-medium hover:opacity-80">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">help_outline</span>
+            <span class="side-text truncate">User Manual</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Theme Shortcut, Dark/Light Toggle & Thameem Profile -->
+      <div class="hidden lg:flex flex-col gap-2 p-3 border-t" style="border-color: var(--eb-border);">
+        <div class="flex items-center gap-1.5 side-text">
+          <button id="themeShortcutBtn" type="button" class="flex-1 eb-pill px-2.5 py-1.5 text-label-sm font-medium flex items-center justify-center gap-1 hover:opacity-85">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">palette</span>
+            <span id="sidebarThemeLabel">Cyber Neon</span>
+          </button>
+          <button id="polarityToggleBtn" type="button" aria-label="Toggle dark or light mode" class="eb-pill w-8 h-8 flex items-center justify-center hover:opacity-85">
+            <span id="polarityIcon" class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5 px-1 pt-1">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-label-lg font-bold shrink-0" style="background: var(--eb-accent-2); color: var(--eb-on-accent);">T</div>
+          <div class="side-text min-w-0">
+            <div class="text-label-lg font-medium truncate">Thameem</div>
+            <div class="text-label-sm opacity-70 truncate">Local · ESP32 Linked</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTRAL AI COMPANION AREA -->
+    <main class="flex-1 flex flex-col justify-between min-w-0 relative px-4 sm:px-8 py-5">
+
+      <!-- Subtle Top Status Strip (Non-intrusive) -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="eb-head text-headline-lg font-bold tracking-tight">Hello, <span style="color: var(--eb-accent);">Thameem!</span></h1>
+          <p class="text-body-md opacity-80">Talk to TIYO. Ask by typing or using your microphone.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="topEmotionPill" class="px-3 py-1 rounded-full text-label-sm font-bold bg-emotion-happy text-dark-on-primary transition-colors duration-200">Happy · AUTO</span>
+          <span id="topStatePill" class="eb-glass px-3 py-1 rounded-full text-label-sm font-medium">Idle</span>
+          <span id="backendApiStatus" class="eb-glass px-3 py-1 rounded-full text-label-sm font-semibold api-pending" role="status" aria-live="polite" title="Checking the Flask API">Checking Flask…</span>
+          <span id="speakerOutputStatus" class="text-label-sm opacity-70" role="status" aria-live="polite">Checking audio…</span>
+          <button id="speakerToggleBtn" type="button" aria-pressed="true" class="eb-glass px-3 py-1 rounded-full text-label-sm font-semibold flex items-center gap-1.5 state-toggle is-on">
+            <span id="speakerIcon" class="material-symbols-outlined text-body-sm" aria-hidden="true">volume_up</span>
+            <span id="speakerToggleLabel">Speaker ON</span>
+          </button>
+          <button id="openControlDrawerBtn" type="button" aria-live="polite" title="OLED connection and applied-state confirmation" class="eb-glass px-3 py-1 rounded-full text-label-sm font-medium flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emotion-happy"></span>
+            <span>OLED Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-quick-actions flex flex-wrap items-center gap-2 pt-3" aria-label="Dashboard quick actions">
+        <button id="quickCameraBtn" type="button" class="eb-glass rounded-full px-3 py-2 text-label-sm font-semibold"><span class="material-symbols-outlined mr-1" aria-hidden="true">videocam</span>Live Camera</button>
+        <button id="quickFaceBtn" type="button" class="eb-glass rounded-full px-3 py-2 text-label-sm font-semibold"><span class="material-symbols-outlined mr-1" aria-hidden="true">face_retouching_natural</span>Face Studio</button>
+        <button id="quickEmotionBtn" type="button" class="eb-glass rounded-full px-3 py-2 text-label-sm font-semibold"><span class="material-symbols-outlined mr-1" aria-hidden="true">mood</span>Emotion</button>
+        <button id="quickRobotBtn" type="button" class="eb-glass rounded-full px-3 py-2 text-label-sm font-semibold"><span class="material-symbols-outlined mr-1" aria-hidden="true">developer_board</span>OLED Control</button>
+        <button id="quickSettingsBtn" type="button" class="eb-glass rounded-full px-3 py-2 text-label-sm font-semibold"><span class="material-symbols-outlined mr-1" aria-hidden="true">settings</span>Settings</button>
+        <button id="quickManualBtn" type="button" class="eb-glass rounded-full px-3 py-2 text-label-sm font-semibold"><span class="material-symbols-outlined mr-1" aria-hidden="true">help_outline</span>Manual</button>
+      </div>
+
+      <!-- Live weather strip: current temperature and humidity are also mirrored to the OLED footer. -->
+      <section id="dashboardWeatherWidget" class="weather-strip eb-card flex flex-wrap items-center justify-between gap-3 px-4 py-3 mt-3" aria-label="Current weather">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="weather-icon-wrap"><span class="material-symbols-outlined text-2xl" id="weatherIcon">partly_cloudy_day</span></div>
+          <div class="min-w-0"><div class="text-label-sm font-bold tracking-widest opacity-70">LOCAL WEATHER</div><div id="weatherCityLabel" class="text-label-lg font-semibold truncate">Pollachi</div><div id="weatherCondition" class="text-body-sm opacity-65">Loading current conditions…</div></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div><div class="text-label-sm opacity-60">TEMPERATURE</div><div id="weatherTemp" class="weather-value">--°C</div></div>
+          <div><div class="text-label-sm opacity-60">HUMIDITY</div><div id="weatherHumidity" class="weather-value">--%</div></div>
+        </div>
+        <form id="dashboardWeatherForm" class="flex items-center gap-2 w-full sm:w-auto"><input id="dashboardWeatherCity" class="weather-city-input" value="Pollachi" aria-label="Weather city" placeholder="Enter city"/><button class="eb-action px-3 py-2 text-label-sm" type="submit">Search city</button></form><button id="useLocationBtn" type="button" class="eb-pill px-3 py-2 text-label-sm"><span class="material-symbols-outlined mr-1">my_location</span>Use my location</button><button id="weatherRefreshBtn" type="button" class="eb-pill px-3 py-2 text-label-sm" title="Refresh weather"><span class="material-symbols-outlined">refresh</span></button><span id="weatherLocationStatus" class="w-full text-label-sm opacity-60" aria-live="polite">Location permission has not been requested.</span>
+        <p id="weatherSyncStatus" class="w-full text-label-sm opacity-60" aria-live="polite">Weather updates require an internet connection. OLED footer will show temperature and humidity.</p>
+      </section>
+
+      <!-- CENTER STAGE: 3D ROBOT SURROUNDED BY 4 GLASSMORPHIC SUGGESTION CARDS -->
+      <section class="flex-1 flex flex-col items-center justify-center py-3 gap-4" aria-label="Animated TIYO Bot Companion">
+        <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+
+          <!-- Left 2 Glass Cards -->
+          <div class="md:col-span-3 flex flex-col gap-4 order-2 md:order-1">
+            <button type="button" class="suggestion-btn eb-glass rounded-lg p-4 text-left text-body-sm font-medium" data-msg="Tell me a joke.">
+              Tell me a joke.
+            </button>
+            <button type="button" class="suggestion-btn eb-glass rounded-lg p-4 text-left text-body-sm font-medium" data-msg="Help me with my project.">
+              Help me with my project.
+            </button>
+          </div>
+
+          <!-- Centered 3D-Style Robot with Circular Halo Ring -->
+          <div class="md:col-span-6 flex flex-col items-center justify-center order-1 md:order-2">
+            <div class="relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72">
+              <!-- Outer Halo Ring -->
+              <div class="bot-halo-spin absolute inset-2 rounded-full border border-dashed opacity-35 pointer-events-none" style="border-color: var(--eb-accent);"></div>
+              <div class="absolute inset-4 rounded-full border opacity-45 pointer-events-none" style="border-color: var(--eb-accent);"></div>
+              <!-- Soft Glowing Outer Aura -->
+              <div id="botAura" class="bot-aura absolute inset-6 rounded-full blur-2xl pointer-events-none" style="background: radial-gradient(circle, var(--eb-accent) 0%, transparent 70%);"></div>
+
+              <!-- Floating 3D-Style Robot SVG -->
+              <div id="botWrapper" class="relative z-10 w-full h-full bot-float">
+                <svg id="botSvg" viewBox="0 0 320 320" class="w-full h-full overflow-visible" role="img" aria-label="Animated 3D TIYO Character"></svg>
+              </div>
+            </div>
+
+            <!-- Live Audio Waveform & Speech Status -->
+            <div class="flex flex-col items-center gap-1 mt-1">
+              <div id="waveformBox" class="flex items-end justify-center gap-1 h-5">
+                <span class="wave-bar w-1 h-4 rounded-full" style="background: var(--eb-accent);"></span>
+                <span class="wave-bar w-1 h-5 rounded-full" style="background: var(--eb-accent-2);"></span>
+                <span class="wave-bar w-1 h-3 rounded-full" style="background: var(--eb-accent);"></span>
+                <span class="wave-bar w-1 h-5 rounded-full" style="background: var(--eb-accent-2);"></span>
+                <span class="wave-bar w-1 h-4 rounded-full" style="background: var(--eb-accent);"></span>
+                <span class="wave-bar w-1 h-3 rounded-full" style="background: var(--eb-accent-2);"></span>
+              </div>
+              <p id="botStatusLine" class="text-body-sm opacity-75 text-center max-w-md">
+                Cyber Neon · Twin-Eye Core · Friendly Mode
+              </p>
+            </div>
+          </div>
+
+          <!-- Right 2 Glass Cards -->
+          <div class="md:col-span-3 flex flex-col gap-4 order-3">
+            <button type="button" class="suggestion-btn eb-glass rounded-lg p-4 text-left text-body-sm font-medium" data-msg="How are you today?">
+              How are you today?
+            </button>
+            <button type="button" class="suggestion-btn eb-glass rounded-lg p-4 text-left text-body-sm font-medium" data-msg="Explain something interesting.">
+              Explain something interesting.
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Live webcam stream and on-device facial-expression inference -->
+        <section id="cameraPanel" class="hidden w-full max-w-4xl eb-card p-4 flex flex-col gap-3" aria-label="Live camera emotion detection">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><div class="text-label-sm font-bold tracking-widest" style="color:var(--eb-accent)">LOCAL COMPUTER VISION</div><h2 class="eb-head text-headline-md font-bold">Live camera & expression detection</h2><p class="text-body-sm opacity-70">Camera expression inference runs locally in the browser. A reduced-size frame is also sent only to your local Flask server for OpenCV face-count verification; no cloud upload.</p></div>
+            <button id="closeCameraPanelBtn" type="button" class="eb-pill px-3 py-2 text-label-sm">Close camera panel</button>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-3">
+            <div class="lg:col-span-3 min-w-0">
+              <div id="cameraStage" class="camera-stage relative overflow-hidden rounded-xl bg-black">
+                <video id="cameraVideo" autoplay muted playsinline aria-label="Live webcam video"></video>
+                <canvas id="cameraOverlay" aria-hidden="true"></canvas>
+                <div id="cameraPlaceholder" class="camera-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 text-center p-4"><span class="material-symbols-outlined text-4xl">videocam_off</span><strong>Camera is off</strong><span class="text-body-sm opacity-70">Start the camera to see your live preview.</span></div>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-3">
+                <button id="startCameraBtn" type="button" class="eb-action px-3 py-2 text-label-sm">Start live camera</button>
+                <button id="retryCameraModelsBtn" type="button" class="eb-pill px-3 py-2 text-label-sm">Retry detection model</button>
+                <button id="stopCameraBtn" type="button" class="eb-pill px-3 py-2 text-label-sm" disabled>Stop</button>
+                <button id="captureCameraBtn" type="button" class="eb-pill px-3 py-2 text-label-sm" disabled>Capture snapshot</button>
+                <button id="flipCameraBtn" type="button" class="eb-pill px-3 py-2 text-label-sm">Mirror view</button>
+                <button id="cameraHelpBtn" type="button" class="eb-pill px-3 py-2 text-label-sm">Camera permission help</button>
+              </div>
+              <div id="snapshotWrap" class="hidden mt-3 eb-pill p-2"><div class="flex items-center justify-between mb-2"><span class="text-label-sm font-bold">LAST SNAPSHOT</span><a id="downloadSnapshotBtn" class="text-label-sm" download="tiyo-camera-snapshot.png">Download</a></div><img id="cameraSnapshot" alt="Captured camera snapshot" class="w-full max-h-48 object-contain rounded-lg"/></div>
+            </div>
+            <div class="lg:col-span-2 flex flex-col gap-3">
+              <div class="eb-pill p-3"><div class="flex items-center justify-between gap-2"><span class="text-label-sm font-bold">CAMERA STATUS</span><span id="cameraStatusBadge" class="camera-status">OFFLINE</span></div><p id="cameraStatusText" class="text-body-sm opacity-70 mt-2" aria-live="polite">Camera has not been started.</p></div>
+              <div class="eb-pill p-3"><div class="text-label-sm font-bold mb-1">DETECTED EXPRESSION</div><div id="cameraEmotionValue" class="eb-head text-2xl font-bold capitalize">Waiting</div><p id="cameraConfidence" class="text-body-sm opacity-70 mt-1">Confidence: —</p><p id="cameraFaceCount" class="text-body-sm opacity-70">Faces found: 0</p><p id="cameraOpenCVStatus" class="text-body-sm opacity-70">OpenCV assist waiting for camera frames…</p></div>
+              <div class="eb-pill p-3 flex flex-col gap-2"><div class="text-label-sm font-bold">ROBOT RESPONSE</div><button id="cameraDetectionToggleBtn" type="button" class="eb-action px-3 py-2 text-label-sm">Pause detection</button><button id="cameraFollowToggleBtn" type="button" class="eb-pill px-3 py-2 text-label-sm">Camera emotion follow: ON</button><p id="cameraFollowHelp" class="text-body-sm opacity-70">In AUTO mode, a stable detected expression updates the dashboard face and ESP32 OLED. MANUAL mode keeps your selected expression.</p></div>
+              <div class="text-body-sm opacity-65">Expression recognition estimates visible facial patterns. It cannot reliably determine a person's actual feelings. Use good lighting and face the camera.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Conversation Thread (Floating glass bubbles below robot) -->
+        <div id="chatThread" class="w-full max-w-2xl max-h-36 overflow-y-auto eb-scroll flex flex-col gap-2 px-1">
+          <div class="msg-enter self-end max-w-[80%] eb-glass rounded-xl px-4 py-2 text-body-md" style="border-color: var(--eb-accent);">
+            Hey TIYO, ready to work on our local AI companion today?
+          </div>
+          <div class="msg-enter self-start max-w-[85%] eb-glass rounded-xl px-4 py-2.5 text-body-md flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-body-md mt-0.5 shrink-0" style="color: var(--eb-accent);" aria-hidden="true">smart_toy</span>
+            <div>
+              <p>Always ready, Thameem! My local system voice and ESP32 OLED mirror are standing by. What shall we build first?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM GLASSMORPHIC COMPOSER + ACTION TOOLBAR -->
+      <section class="w-full max-w-3xl mx-auto flex flex-col gap-3" aria-label="Chat Composer">
+
+        <!-- Premium Rounded Glass Input Composer -->
+        <form id="composerForm" class="eb-glass px-3 py-2 flex items-center gap-2" style="border-radius: 9999px;">
+          <button id="micBtn" type="button" aria-label="Start push-to-talk question" aria-pressed="false" class="mic-control rounded-full px-3 h-10 flex items-center justify-center gap-2 shrink-0" style="background: var(--eb-surface-alt);">
+            <span id="micIcon" class="material-symbols-outlined text-headline-md" style="color: var(--eb-accent);" aria-hidden="true">mic</span>
+            <span id="micStatusLabel" class="text-label-sm font-semibold">Ask TIYO</span>
+          </button>
+
+          <input id="composerInput" type="text" placeholder="Type your message here..." class="flex-1 bg-transparent border-0 px-2 py-1.5 text-body-md focus:outline-none focus:ring-0" style="color: var(--eb-text);">
+
+          <button id="stopBtn" type="button" aria-label="Stop speaking" class="hidden w-9 h-9 rounded-full items-center justify-center shrink-0 bg-emotion-angry text-dark-on-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">stop</span>
+          </button>
+
+          <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 hover:opacity-90 transition-transform duration-150 active:scale-95" style="background: var(--eb-accent); color: var(--eb-on-accent);">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+
+        <!-- Glass Action Toolbar Below Composer -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" id="cameraShortcutBtn" class="eb-glass rounded-full px-3.5 py-1.5 text-label-sm font-medium flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">videocam</span><span>Live Camera</span></button>
+          <button type="button" data-panel="memory" class="toolbar-btn eb-glass rounded-full px-3.5 py-1.5 text-label-sm font-medium flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">psychology</span>
+            <span>Conversation Memory</span>
+          </button>
+          <button type="button" data-panel="voice" class="toolbar-btn eb-glass rounded-full px-3.5 py-1.5 text-label-sm font-medium flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">graphic_eq</span>
+            <span>Voice Settings</span>
+          </button>
+          <button type="button" data-panel="emotion" class="toolbar-btn eb-glass rounded-full px-3.5 py-1.5 text-label-sm font-medium flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">mood</span>
+            <span>Change Emotion</span>
+          </button>
+          <button type="button" data-panel="face-studio" class="toolbar-btn eb-glass rounded-full px-3.5 py-1.5 text-label-sm font-medium flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">face_retouching_natural</span>
+            <span>Face Studio</span>
+          </button>
+          <button type="button" data-panel="robot-control" class="toolbar-btn eb-glass rounded-full px-3.5 py-1.5 text-label-sm font-medium flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">more_horiz</span>
+            <span>More Options</span>
+          </button>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER STUDIO / CONTROL DRAWER (Face Studio, Emotion, Voice, Robot Control, Settings) -->
+  <div id="studioDrawer" class="hidden fixed inset-y-0 right-0 w-full max-w-md eb-card rounded-none border-y-0 border-r-0 z-40 p-5 flex flex-col gap-4 overflow-y-auto eb-scroll">
+    <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--eb-border);">
+      <h2 id="drawerTitle" class="eb-head text-headline-md font-bold">Face Studio</h2>
+      <button id="closeDrawerBtn" type="button" aria-label="Close panel" class="eb-pill w-8 h-8 flex items-center justify-center hover:opacity-80">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="drawerBody" class="flex-1 flex flex-col gap-4"></div>
+  </div>
